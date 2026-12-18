@@ -8,12 +8,30 @@ import portfolioImage from "../../assets/portfolio.png";
 import chatbotImage from "../../assets/chatbot.png";
 import snakeImage from "../../assets/snake game.jpg";
 import EdlshopImage from "../../assets/Edl Shop.png";
-import SheggerWheel from "../../assets/Sheger wheel.png"
+import SheggerWheel from "../../assets/Sheger wheel.png";
+import futureCRMImage from "../../assets/dashboard.png";
+import muscleFitnessImage from "../../assets/gym-website.png";
 
 function Projects() {
   const [showAll, setShowAll] = useState(false);
 
   const projects = [
+    {
+      title: "Future CRM – Client Lead Management System",
+      image: futureCRMImage,
+      description:
+        "A full-stack CRM application that helps administrators manage client leads, track statuses, record notes, schedule follow-ups, and monitor business analytics. Includes secure admin authentication and a public contact form.",
+      technology: "React, Vite, Node.js, Express.js, MySQL, JWT",
+      demo: "https://future-fs-02-gules-theta.vercel.app/", // Add your actual deployed URL here
+    },
+    {
+      title: "Muscle Fitness Gym – Business Website",
+      image: muscleFitnessImage,
+      description:
+        "A responsive website concept for a local fitness business, showcasing gym services, fitness offerings, contact information, and an inquiry form.",
+      technology: "React, JavaScript, CSS",
+      demo: "https://future-fs-03-rouge-ten.vercel.app/",
+    },
     {
       title: "🍽️ Addis Eats",
       image: AddisEatsImage,
@@ -173,7 +191,9 @@ function Projects() {
 
               <p>
                 <strong>Technology:</strong>{" "}
-                {project.technology}
+                {Array.isArray(project.technology)
+                  ? project.technology.join(", ")
+                  : project.technology}
               </p>
 
               <div className="project-links">
